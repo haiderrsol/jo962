@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JO962 كاشير</title>
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JO962 كاشير">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">
+<style>
+/* VOICE: a working till: fast and loud where money is, calm everywhere else
+   IDEA: the thermal receipt roll and the cash drawer of one shift
+   PICTURE: the live order ticket beside the menu; every report prints as a receipt
+   COLOUR and TYPE: Jordan flag: black bars, red for action, green for paid; Noto Kufi Arabic + Archivo Black figures
+   LAYOUT: top bar, menu grid, ticket column; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#0d0d0d);--card:light-dark(#fff,#1a1a1a);--ink:light-dark(#111,#f2f0eb);--mut:light-dark(#6b675f,#a39e94);--line:light-dark(#dcd7cc,#2e2e2e);--r:#CE1126;--g:#007A3D;--paper:#fffdf8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Kufi Arabic',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0 0 12px;line-height:1.2;text-wrap:balance}h1{font-size:34px}h2{font-size:22px}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;background:var(--card);color:var(--ink)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.btn-k{background:#111;color:#fff;border-color:#111}.btn-r{background:var(--r);color:#fff;border-color:var(--r)}.btn-g{background:var(--g);color:#fff;border-color:var(--g)}
+.big{min-height:64px;font-size:20px;font-weight:800}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--card);color:var(--ink);width:100%}
+label{display:block;font-size:14px;color:var(--mut);margin-top:10px}label>input,label>select{margin-top:4px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.num{font-family:'Archivo Black',system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:400}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.lg{direction:ltr;display:inline-flex;align-items:center;gap:2px;font-family:'Archivo Black',sans-serif;line-height:1}
+.top{background:#111;color:#fff;display:flex;align-items:center;gap:16px;padding:10px 16px;flex-wrap:wrap}
+.top .who{display:flex;flex-direction:column;font-size:13px;line-height:1.4;color:#cfcac0}.top .who b{color:#fff;font-size:16px}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+.tb button{background:#222;color:#fff;border-color:#333}.tb .btn-r{background:var(--r);border-color:var(--r)}
+.pill{background:var(--r);color:#fff;border-radius:99px;padding:0 8px;font-size:13px;margin-inline-start:4px}
+.flag{display:flex;height:8px;position:relative;direction:ltr}.flag i{flex:1}.flag s{position:absolute;left:0;top:0;width:44px;height:8px;background:var(--r);clip-path:polygon(0 0,100% 50%,0 100%)}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 410px;height:calc(100vh - 74px)}
+.menu{overflow:auto;padding:16px}
+.mbar{display:flex;gap:8px;margin-bottom:12px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.cats button{flex:none;border-radius:99px}.cats .on{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .cats .on{background:#fff;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.it{min-height:104px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:start;padding:12px 14px;position:relative;border-radius:16px}
+.it b{font-size:17px;line-height:1.35}.it .num{color:var(--r);font-size:15px}
+.it .q{position:absolute;top:8px;left:8px;background:var(--g);color:#fff;border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px}
+.it:active{transform:scale(.97)}
+.cart{background:#1b1b1b;padding:14px;overflow:auto}
+.tk{background:var(--paper);color:#111;border-radius:14px;padding:14px;min-height:100%;display:flex;flex-direction:column;gap:10px}
+.tk input{background:#fff;color:#111;border-color:#d6d0c4}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg button{background:#fff;color:#111;border-color:#d6d0c4}.seg .on{background:#111;color:#fff;border-color:#111}
+.lines{flex:1;border-top:2px dashed #cfc8b8;border-bottom:2px dashed #cfc8b8;padding:6px 0;overflow:auto;min-height:120px}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eee7da}
+.qty{display:flex;align-items:center;gap:4px}.qty button{min-height:36px;width:36px;padding:0;background:#fff;color:#111;border-color:#d6d0c4;font-size:18px}.qty span{min-width:22px;text-align:center}
+.nm{background:none;border:0;color:#111;text-align:start;padding:0 4px;min-height:36px;display:flex;flex-direction:column;justify-content:center}.nm small{color:#8a8478;font-weight:400}
+.amt{font-size:15px}
+.empty{color:#8a8478;text-align:center;padding:30px 10px}
+.tot .r2{color:#555}.grand{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;font-weight:800;margin-top:6px}.grand .num{font-size:28px;color:var(--r)}
+.acts,.payb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts button{background:#fff;color:#111;border-color:#d6d0c4}
+.r2{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:50;padding:12px}
+.md{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.md.wide{width:min(820px,100%)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1}
+.pinv{display:flex;justify-content:center;gap:14px;margin:14px 0 18px}.pinv i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}.pinv i.f{background:var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{min-height:62px;font-size:24px}
+.login{max-width:760px;margin:0 auto;padding:48px 20px;text-align:center}
+.staff{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:24px 0}
+.stf{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;font-size:20px}.stf span{font-size:13px;color:var(--mut);font-weight:400}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.stat.b{font-weight:800;font-size:18px}
+.neg{color:var(--r)}.pos{color:var(--g)}
+.cnt{width:100%;border-collapse:collapse}.cnt td{padding:4px 0}.cnt input{width:100px;text-align:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}.tabs button{flex:none}.tabs .on{background:var(--r);color:#fff;border-color:var(--r)}
+table.ed{width:100%;border-collapse:collapse}table.ed td,table.ed th{padding:6px 4px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}table.ed th{font-size:13px;color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+.rc{background:var(--paper);color:#111;width:min(340px,100%);margin:0 auto;padding:18px 16px;font-size:13px;line-height:1.5;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.rc hr{border:0;border-top:1px dashed #999;margin:8px 0}.rc .c{text-align:center}.rc .b{font-weight:800}.rc .xl{font-size:18px}.rc .big{font-size:16px}
+.rc table{width:100%;border-collapse:collapse}.rc td{padding:2px 0;vertical-align:top}.rc td.e{text-align:left}.rc small{color:#666}.rc .void{color:var(--r);font-size:18px;border:2px solid var(--r);margin:6px 0}
+.chg{background:var(--g);color:#fff;border-radius:12px;padding:12px 16px;font-size:18px;display:flex;justify-content:space-between;align-items:center}.chg .num{font-size:26px}
+.ol{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tag{font-size:12px;border-radius:99px;padding:0 8px;background:var(--line)}.tag.v{background:var(--r);color:#fff}
+.center{min-height:80vh;display:grid;place-items:center;text-align:center;padding:20px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:12px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+#print{display:none}
+@media(max-width:900px){.pos{grid-template-columns:1fr;height:auto}.cart{padding:10px}.menu{padding:12px}}
+@media(max-width:600px){h1{font-size:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ol{grid-template-columns:auto minmax(0,1fr) auto}.ol .hide{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{@page{size:80mm auto;margin:0}body{background:#fff}body>*{display:none!important}#print{display:block!important}#print .rc{box-shadow:none;width:76mm;padding:2mm;font-size:12px}}
+</style></head><body>
+<div id="app"><div class="center"><p>جاري تحميل الكاشير…</p></div></div>
+<div id="print"></div><div id="toast" role="status"></div>
+<script src="menu-data.js"></script>
+<script>
+{
+const K='jo962/';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const s=String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.\-]/g,'');const n=parseFloat(s);return isFinite(n)?n:0};
+const fmt=n=>Math.round(n||0).toLocaleString('en-US');
+const money=n=>fmt(n)+' د.ع';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const dt=t=>ymd(new Date(t))+' '+hm(t);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const TYPES={dine:'صالة',take:'سفري',deliv:'توصيل'};
+const NOTES=[50000,25000,10000,5000,1000,500,250];
+const inArtifact=!!(window.claude&&window.claude.use);
+const isApp=!!(window.Android&&window.Android.print);
+let DB=null,cfg=null,me=null,day=null,shift=null,cart=[],otype='take',table='',disc={type:'amt',v:0},curCat=null,q='';
+
+/* ---------- storage: claude.ai db when available, otherwise this device ---------- */
+const LS={get(p){try{return JSON.parse(localStorage.getItem(K+p))}catch(e){return null}},
+set(p,v){try{localStorage.setItem(K+p,JSON.stringify(v))}catch(e){toast('تعذّر الحفظ على هذا الجهاز')}},
+list(c){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(K+c+'/')&&k.split('/').length===c.split('/').length+2){const v=LS.get(k.slice(K.length));if(v)out.push(v)}}}catch(e){}return out}};
+const queues={};
+const clone=v=>JSON.parse(JSON.stringify(v));
+const timeout=(p,ms=10000)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),ms))]);
+const S={
+ async get(p){if(DB){const s=await timeout(DB.doc(p).get());return s.exists?clone(s.data()):null}return LS.get(p)},
+ set(p,v){const body=clone(v);queues[p]=(queues[p]||Promise.resolve()).then(()=>DB?DB.doc(p).set(body):LS.set(p,body)).catch(e=>{toast(e&&e.code==='quota_exceeded'?'المساحة امتلأت. خذ نسخة احتياطية وراجع الإدارة.':'ما انحفظ التغيير. تأكد من الاتصال وصلاحية التعديل.')});return queues[p]},
+ async list(c,w){if(DB){let qq=DB.collection(c);if(w)qq=qq.where(w[0],'==',w[1]);const s=await timeout(qq.get());return s.docs.map(d=>clone(d.data()))}let a=LS.list(c);if(w)a=a.filter(x=>x[w[0]]===w[1]);return a}
+};
+
+/* ---------- ui helpers ---------- */
+const render=h=>{$('#app').innerHTML=h;window.scrollTo(0,0)};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function modal(h,cls=''){const w=document.createElement('div');w.className='ov';w.innerHTML=`<div class="md ${cls}" role="dialog" aria-modal="true">${h}</div>`;document.body.appendChild(w);const m={el:w,close(){w.remove();m.onclose&&m.onclose()}};w.addEventListener('click',e=>{if(e.target===w)m.close()});w._m=m;const f=$('input,button',w);f&&setTimeout(()=>f.focus(),30);return m}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$$('.ov').pop();o&&o._m&&o._m.close()}});
+const A=fn=>async(...a)=>{try{await fn(...a)}catch(e){console.error(e);toast(e&&e.code==='timeout'?'ما قدرنا نوصل للبيانات. جرّب مرة ثانية.':'صار خطأ، جرّب مرة ثانية.')}};
+const star='<polygon points="50,14 56.9,36.6 79.4,27.8 65.7,47.5 86.4,59.6 62.6,61.5 65.9,85.3 50,67.5 34.1,85.3 37.4,61.5 13.6,59.6 34.3,47.5 20.6,27.8 43.1,36.6"/>';
+const logo=(s=30,c='currentColor')=>`<span class="lg" style="font-size:${s}px;color:${c}"><span>J</span><svg width="${s*.92}" height="${s*.92}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#CE1126"/><g fill="#fff">${star}</g></svg><span style="margin-left:${s*.1}px">962</span></span>`;
+const flag=()=>`<div class="flag"><i style="background:#fff"></i><i style="background:#007A3D"></i><s></s></div>`;
+const row=(k,v,plain)=>`<div class="r2"><span>${k}</span><span class="num">${plain?fmt(v):money(v)}</span></div>`;
+const storeNote=()=>DB?'البيانات محفوظة بالسحابة على claude.ai، وبتشوفها من أي جهاز.':isApp?'البيانات محفوظة على هذا التابلت بس. خذ نسخة احتياطية كل يوم من الإدارة (بتنحفظ بمجلد Download/JO962).':'البيانات محفوظة على هذا الجهاز بس. خذ نسخة احتياطية كل يوم من الإدارة.';
+
+function pinPad(title){return new Promise(res=>{let v='';const m=modal(`<h2>${esc(title)}</h2><div class="pinv">${'<i></i>'.repeat(4)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}" class="num">${n}</button>`).join('')}<button data-k="x" aria-label="مسح">⌫</button><button data-k="0" class="num">0</button><button data-k="ok" class="btn-g">دخول</button></div>`);
+ let done=false;const fin=x=>{if(done)return;done=true;document.removeEventListener('keydown',kb);m.onclose=null;m.close();res(x)};m.onclose=()=>{if(!done){done=true;document.removeEventListener('keydown',kb);res(null)}};
+ const upd=()=>$$('.pinv i',m.el).forEach((i,n)=>i.classList.toggle('f',n<v.length));
+ const key=k=>{if(k==='x')v=v.slice(0,-1);else if(k==='ok'){if(v.length)fin(v);return}else if(v.length<6)v+=k;upd();if(v.length===4)setTimeout(()=>fin(v),120)};
+ const kb=e=>{if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('x');else if(e.key==='Enter')key('ok')};document.addEventListener('keydown',kb);
+ $$('.keys button',m.el).forEach(b=>b.onclick=()=>key(b.dataset.k))})}
+async function managerOK(why){if(me&&me.role==='manager')return me;const p=await pinPad('موافقة المدير: '+why);if(p==null)return null;const mg=cfg.staff.find(s=>s.role==='manager'&&s.pin===p);if(!mg)toast('رمز المدير غلط');return mg||null}
+function ask(title,body,okText,cls='btn-r'){return new Promise(res=>{const m=modal(`<h2>${title}</h2><div>${body}</div><div class="row"><button class="${cls}" id="aok">${okText}</button><button id="ano">رجوع</button></div>`);let r=false;m.onclose=()=>res(r);$('#aok',m.el).onclick=()=>{r=true;m.close()};$('#ano',m.el).onclick=()=>m.close()})}
+function printHTML(h){if(isApp){try{window.Android.print(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${$('link[rel=stylesheet]')?$('link[rel=stylesheet]').outerHTML:''}<style>${$('style').textContent}</style></head><body><div id="print">${h}</div></body></html>`)}catch(e){toast('الطباعة مش متاحة')}return}$('#print').innerHTML=h;try{window.print()}catch(e){toast('الطباعة مش متاحة هون')}}
+const printNote=()=>inArtifact?'<p class="mut sm">إذا ما طلعت نافذة الطباعة: افتح ملف النظام على جهاز الكاشير، وهناك بتشتغل الطباعة على طابعة الفواتير.</p>':'';
+
+/* ---------- money ---------- */
+function calc(lines,d){const s=cfg.set;const sub=lines.reduce((a,l)=>a+l.price*l.qty,0);let dv=d.type==='pct'?sub*d.v/100:d.v;dv=Math.min(Math.max(dv,0),sub);const after=sub-dv;const svc=after*(s.svc||0)/100;const vat=(after+svc)*(s.vat||0)/100;const raw=after+svc+vat;const r=+s.round||0;const total=r?Math.round(raw/r)*r:Math.round(raw);return{sub,disc:dv,svc,vat,total}}
+function summarize(shs){const s={orders:0,sub:0,disc:0,svc:0,vat:0,total:0,cash:0,card:0,types:{dine:[0,0],take:[0,0],deliv:[0,0]},items:{},cats:{},voids:0,voidAmt:0,in:0,out:0,open:0,counted:0,hasCount:true};
+ for(const sh of shs){s.open+=sh.openCash||0;for(const m of sh.moves||[])m.type==='in'?s.in+=m.amount:s.out+=m.amount;if(sh.status==='closed')s.counted+=sh.counted||0;else s.hasCount=false;
+  for(const o of sh.orders||[]){if(o.status==='void'){s.voids++;s.voidAmt+=o.total;continue}s.orders++;s.sub+=o.sub;s.disc+=o.disc;s.svc+=o.svc;s.vat+=o.vat;s.total+=o.total;s[o.pay]+=o.total;s.types[o.type][0]++;s.types[o.type][1]+=o.total;
+   for(const l of o.lines){const it=s.items[l.name]||(s.items[l.name]={q:0,a:0});it.q+=l.qty;it.a+=l.price*l.qty;const c=l.catName||'أخرى';s.cats[c]=(s.cats[c]||0)+l.price*l.qty}}}
+ s.expected=s.open+s.cash+s.in-s.out;s.diff=s.counted-s.expected;return s}
+
+/* ---------- receipts & reports ---------- */
+function receiptHTML(o,kitchen){const s=cfg.set;
+ return `<div class="rc">${kitchen?`<div class="c b xl">طلب مطبخ</div><div class="c b xl">${TYPES[o.type]}${o.table?' · '+esc(o.table):''}</div>`:`<div class="c">${logo(26,'#111')}</div><div class="c b">${esc(s.name)}</div>${s.sub?`<div class="c">${esc(s.sub)}</div>`:''}${s.addr?`<div class="c">${esc(s.addr)}</div>`:''}${s.phone?`<div class="c num">${esc(s.phone)}</div>`:''}`}
+ <hr><div class="r2 b"><span>فاتورة رقم</span><span class="num">#${o.no}</span></div><div class="r2"><span>${TYPES[o.type]}${o.table&&!kitchen?' · '+esc(o.table):''}</span><span class="num">${dt(o.at)}</span></div><div class="r2"><span>الكاشير</span><span>${esc(o.by)}</span></div>${o.status==='void'?`<div class="c b void">ملغية: ${esc(o.voidReason||'')}</div>`:''}<hr>
+ <table>${o.lines.map(l=>`<tr><td class="num" style="padding-left:8px">${l.qty}×</td><td>${esc(l.name)}${l.note?`<br><small>${esc(l.note)}</small>`:''}</td>${kitchen?'':`<td class="num e">${fmt(l.price*l.qty)}</td>`}</tr>`).join('')}</table>
+ ${kitchen?'':`<hr>${row('المجموع',o.sub)}${o.disc?row('الخصم'+(o.discLabel?' '+esc(o.discLabel):''),-o.disc):''}${o.svc?row('خدمة',o.svc):''}${o.vat?row('ضريبة',o.vat):''}<div class="r2 big b"><span>الإجمالي</span><span class="num">${money(o.total)}</span></div>${row(o.pay==='cash'?'مدفوع نقد':'مدفوع بطاقة',o.recv)}${o.change?row('الباقي',o.change):''}<hr><div class="c">${esc(s.footer||'')}</div>`}</div>`}
+function reportHTML(title,meta,s){const cats=Object.entries(s.cats).sort((a,b)=>b[1]-a[1]),its=Object.entries(s.items).sort((a,b)=>b[1].a-a[1].a);
+ return `<div class="rc"><div class="c">${logo(26,'#111')}</div><div class="c b xl">${title}</div>${meta.map(([k,v])=>`<div class="r2"><span>${k}</span><span>${v}</span></div>`).join('')}<hr>
+ <div class="c b">المبيعات</div>${row('عدد الطلبات',s.orders,1)}${row('المجموع قبل الخصم',s.sub)}${row('الخصومات',s.disc)}${s.svc?row('الخدمة',s.svc):''}${s.vat?row('الضريبة',s.vat):''}<div class="r2 big b"><span>صافي المبيعات</span><span class="num">${money(s.total)}</span></div>${row('معدل الطلب',s.orders?s.total/s.orders:0)}<hr>
+ <div class="c b">طرق الدفع</div>${row('نقد',s.cash)}${row('بطاقة',s.card)}<hr>
+ <div class="c b">نوع الطلب</div>${Object.entries(TYPES).map(([k,v])=>row(`${v} (${s.types[k][0]})`,s.types[k][1])).join('')}<hr>
+ <div class="c b">الأقسام</div>${cats.length?cats.map(([k,v])=>row(esc(k),v)).join(''):'<div class="c">—</div>'}<hr>
+ <div class="c b">الأصناف المباعة</div><table>${its.map(([k,v])=>`<tr><td class="num" style="padding-left:8px">${v.q}×</td><td>${esc(k)}</td><td class="num e">${fmt(v.a)}</td></tr>`).join('')||'<tr><td>—</td></tr>'}</table><hr>
+ ${row(`طلبات ملغية (${s.voids})`,s.voidAmt)}<hr>
+ <div class="c b">الكاش</div>${row('رصيد الافتتاح',s.open)}${row('مبيعات نقد',s.cash)}${row('إدخال نقد',s.in)}${row('إخراج نقد',s.out)}<div class="r2 b"><span>المفروض بالدرج</span><span class="num">${money(s.expected)}</span></div>
+ ${s.hasCount?row('المعدود فعلياً',s.counted)+`<div class="r2 b big"><span>${s.diff<0?'عجز':s.diff>0?'زيادة':'مطابق ✓'}</span><span class="num">${money(Math.abs(s.diff))}</span></div>`:'<div class="c">في شفت لسّا مفتوح، الكاش ما انعدّ</div>'}<hr><div class="c num">${dt(Date.now())}</div></div>`}
+function reportModal(html,after){const m=modal(`<div>${html}</div><div class="row"><button class="btn-k" id="rp">طباعة التقرير</button><button id="rc">إغلاق</button></div>${printNote()}`,'');m.onclose=after;$('#rp',m.el).onclick=()=>printHTML(html);$('#rc',m.el).onclick=()=>m.close()}
+
+/* ---------- cash counter ---------- */
+function counterHTML(){return `<table class="cnt">${NOTES.map(n=>`<tr><td class="num">${fmt(n)}</td><td>×</td><td><input inputmode="numeric" data-n="${n}" aria-label="عدد فئة ${n}" placeholder="0"></td><td class="num" data-t="${n}" style="text-align:left">0</td></tr>`).join('')}<tr><td colspan="2">مبلغ آخر</td><td colspan="2"><input inputmode="numeric" data-n="1" aria-label="مبلغ آخر" placeholder="0"></td></tr></table><div class="stat b"><span>المجموع</span><span class="num" id="ctot">0 د.ع</span></div>`}
+function counterVal(root){let t=0;const d={};$$('[data-n]',root).forEach(i=>{const c=num(i.value),n=+i.dataset.n;t+=c*n;if(c)d[n]=c;const o=$(`[data-t="${n}"]`,root);if(o)o.textContent=fmt(c*n)});return{t,d}}
+
+/* ---------- boot ---------- */
+async function boot(){
+ try{if(inArtifact)DB=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){DB=null}
+ try{cfg=await S.get('pos/config')}catch(e){return render(`<div class="center"><div><h2>ما قدرنا نوصل للبيانات</h2><p class="mut">تأكد من الإنترنت.</p><button class="btn-k" id="rt">جرّب مرة ثانية</button></div></div>`),$('#rt').onclick=boot}
+ if(!cfg)return setupScreen();loginScreen()}
+function fullMenu(){const M=window.JO962_MENU;if(!M||!Array.isArray(M.cats)||!Array.isArray(M.items))return null;return{cats:M.cats.map(c=>({id:String(c.id),name:String(c.name),icon:c.icon||'',note:c.note||''})),items:M.items.map(i=>({id:String(i.id),cat:String(i.cat),name:String(i.name),desc:i.desc||'',tag:i.tag||'',price:num(i.price),on:i.on!==false}))}}
+function exportMenuModal(){let fin=false;const build=()=>'/* JO962 — منيو المطعم، مصدّر من نظام الكاشير */\nwindow.JO962_MENU = '+JSON.stringify({sample:!fin,updated:ymd(new Date()),cats:cfg.cats.map(c=>({id:c.id,name:c.name,icon:c.icon||'',note:c.note||''})),items:cfg.items.map(i=>{const src=((window.JO962_MENU||{}).items||[]).find(x=>x.id===i.id);return{id:i.id,cat:i.cat,name:i.name,desc:i.desc||'',price:i.price,tag:i.tag||'',joke:(src&&src.joke)||'',on:i.on!==false}})},null,1).replace(/</g,'\\u003c')+';\n';
+ const m=modal(`<h2>تحديث صفحة المنيو للزباين</h2><p>هاد الملف فيه المنيو والأسعار المحفوظة هسّا. بدّل فيه ملف <b class="num">menu-data.js</b> على GitHub، وصفحة المنيو بتتحدّث.</p><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="fin" style="width:24px;min-height:24px"> الأسعار نهائية (بيختفي تنبيه «الأسعار تجريبية»)</label><textarea id="mt" rows="7" readonly style="margin-top:12px;direction:ltr;font-size:12px" aria-label="ملف المنيو"></textarea><div class="row"><button class="btn-k" id="mc">نسخ</button>${inArtifact?'':'<button id="md">تنزيل الملف</button>'}<button id="mx">إغلاق</button></div><p class="mut sm">احفظ تعديلات الإدارة أول، عشان تطلع بالملف.</p>`,'wide');
+ const upd=()=>{$('#mt',m.el).value=build()};upd();$('#fin',m.el).onchange=e=>{fin=e.target.checked;upd()};$('#mx',m.el).onclick=()=>m.close();
+ $('#mc',m.el).onclick=A(async()=>{await navigator.clipboard.writeText(build());toast('انسخ الملف')});
+ if($('#md',m.el))$('#md',m.el).onclick=()=>{const t=build();if(isApp){const p=window.Android.saveFile('menu-data.js',t);return toast(p?'انحفظ بـ '+p:'ما انحفظ')}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.download='menu-data.js';a.click()}catch(e){toast('التنزيل مش متاح هون، استعمل نسخ')}}}
+function setupScreen(){render(`<div class="login">${logo(64)}<h1 style="margin-top:20px">أهلاً بنظام كاشير JO962</h1><p class="mut">أول تشغيل. اختار كيف تبدأ، وبتقدر تعدّل كل إشي بعدين من الإدارة.</p><div class="row"><button class="btn-r big" id="s1">ابدأ بالمنيو التجريبي</button><button class="big" id="s2">ابدأ فاضي</button></div><p class="mut sm" style="margin-top:18px">رمز المدير المبدئي <b class="num">1234</b> ورمز الكاشير <b class="num">1111</b>. غيّرهم أول إشي.</p><p class="mut sm">${storeNote()}</p></div>`);
+ const base={staff:[{id:'s1',name:'المدير',pin:'1234',role:'manager'},{id:'s2',name:'كاشير 1',pin:'1111',role:'cashier'}],set:{name:'JO962',sub:'نكهة أردنية بقلب بغداد',addr:'بغداد',phone:'',vat:0,svc:0,round:250,footer:'شكراً لزيارتكم… والتحدّي مفتوح'}};
+ $('#s1').onclick=A(async()=>{const fm=fullMenu();if(fm){cfg={...base,...fm};await S.set('pos/config',cfg);toast('المنيو جاهز. الأسعار تجريبية، عدّلها من الإدارة');return loginScreen()}const c=(id,name)=>({id,name});const it=(cat,name,price)=>({id:uid('i'),cat,name,price,on:true});
+  cfg={...base,cats:[c('c1','برجر'),c('c2','بيتزا'),c('c3','مشاوي'),c('c4','مقبلات'),c('c5','مشروبات')],items:[it('c1','كلاسيك برجر',7000),it('c1','تشيز برجر',8000),it('c1','دبل سماش',11000),it('c1','سموكي برجر',9500),it('c1','كرسبي دجاج',7500),it('c2','مارغريتا',9000),it('c2','ببروني',11000),it('c2','خضار',9000),it('c2','دجاج رانش',12000),it('c3','مشاوي مشكّلة',18000),it('c3','كباب',12000),it('c3','شيش طاووق',11000),it('c3','ريش',22000),it('c4','بطاطا',3000),it('c4','بطاطا بالجبنة',4500),it('c4','حلقات بصل',4000),it('c4','سلطة',3500),it('c5','ميّ',500),it('c5','غازي',1000),it('c5','عصير طبيعي',3000),it('c5','لبن',1000)]};
+  await S.set('pos/config',cfg);toast('الأسعار تجريبية، عدّلها من الإدارة');loginScreen()});
+ $('#s2').onclick=A(async()=>{cfg={...base,cats:[{id:'c1',name:'عام'}],items:[]};await S.set('pos/config',cfg);loginScreen()})}
+
+function loginScreen(){me=null;shift=null;day=null;cart=[];disc={type:'amt',v:0};table='';
+ render(`<div class="login">${logo(64)}<p class="mut">${esc(cfg.set.sub||'')}</p><h1>مين على الكاشير؟</h1><div class="staff">${cfg.staff.map(s=>`<button class="stf" data-id="${esc(s.id)}"><b>${esc(s.name)}</b><span>${s.role==='manager'?'مدير':'كاشير'}</span></button>`).join('')}</div><p class="mut sm">${storeNote()}</p></div>`);
+ $$('.stf').forEach(b=>b.onclick=A(async()=>{const s=cfg.staff.find(x=>x.id===b.dataset.id);const p=await pinPad('رمز '+s.name);if(p==null)return;if(p!==s.pin)return toast('الرمز غلط');me=s;await afterLogin()}))}
+async function findOpenDay(){const d=await S.list('days',['status','open']);d.sort((a,b)=>b.openAt-a.openAt);return d[0]||null}
+async function afterLogin(){const open=await S.list('shifts',['status','open']);shift=open.find(x=>x.staffId===me.id)||null;day=await findOpenDay();if(shift){day=(await S.get('days/'+shift.dayId))||day;return posScreen()}homeScreen(open)}
+
+/* ---------- home: open shift / day ---------- */
+function homeScreen(open){const others=open.filter(x=>x.staffId!==me.id);const mg=me.role==='manager';
+ render(`<header class="top">${logo(30,'#fff')}<div class="who"><b>${esc(me.name)}</b><span>${mg?'مدير':'كاشير'}</span></div><nav class="tb">${mg?'<button id="hX">تقرير اليوم (X)</button><button id="hZ" class="btn-r">إغلاق اليوم (Z)</button><button id="hA">الإدارة</button>':''}<button id="hOut">خروج</button></nav></header>${flag()}
+ <div class="wrap two"><section class="card"><h2>فتح شفت جديد</h2><p class="mut">${day?`اليوم مفتوح من <span class="num">${dt(day.openAt)}</span>`:'ما في يوم مفتوح. أول شفت بيفتح يوم جديد.'}</p><p>عدّ الكاش اللي بالدرج قبل ما تبلّش:</p><div id="cnt">${counterHTML()}</div><button class="btn-g big" id="hOpen" style="width:100%;margin-top:14px">فتح الشفت</button></section>
+ <section class="card"><h2>شفتات مفتوحة هسّا</h2>${others.length?others.map(x=>`<div class="stat"><span>${esc(x.staffName)}</span><span class="num">${hm(x.openAt)}</span></div>`).join(''):'<p class="mut">ما في غيرك.</p>'}<p class="mut sm" style="margin-top:14px">${storeNote()}</p></section></div>`);
+ const c=$('#cnt');c.oninput=()=>{$('#ctot').textContent=money(counterVal(c).t)};
+ $('#hOpen').onclick=A(async()=>{const {t,d}=counterVal(c);if(!day){day={id:'d'+ymd(new Date()).replaceAll('-','')+Date.now().toString(36).slice(-4),date:ymd(new Date()),status:'open',openAt:Date.now(),openedBy:me.name,seq:0};await S.set('days/'+day.id,day)}
+  shift={id:uid('sh'),dayId:day.id,staffId:me.id,staffName:me.name,openAt:Date.now(),openCash:t,openDenoms:d,status:'open',orders:[],moves:[]};await S.set('shifts/'+shift.id,shift);toast('انفتح الشفت. يلا على البركة');posScreen()});
+ $('#hOut').onclick=loginScreen;
+ if(mg){$('#hA').onclick=()=>adminScreen('items');$('#hX').onclick=A(dayX);$('#hZ').onclick=A(closeDay)}}
+async function dayX(){if(!day)return toast('ما في يوم مفتوح');const shs=await S.list('shifts',['dayId',day.id]);reportModal(reportHTML('تقرير اليوم لحد هسّا (X)',[['اليوم',`<span class="num">${esc(day.date)}</span>`],['الشفتات',`<span class="num">${shs.length}</span>`]],summarize(shs)))}
+async function closeDay(){day=await findOpenDay();if(!day)return toast('ما في يوم مفتوح');const shs=await S.list('shifts',['dayId',day.id]);const op=shs.filter(x=>x.status==='open');
+ if(op.length){const m=modal(`<h2>ما بنقدر نسكّر اليوم</h2><p>في شفتات لسّا مفتوحة:</p>${op.map(x=>`<div class="stat"><span>${esc(x.staffName)}</span><span class="num">${hm(x.openAt)}</span></div>`).join('')}<p class="mut">كل واحد لازم يسكّر شفته ويعدّ الكاش أول.</p><button class="btn-k" id="ok">تمام</button>`);$('#ok',m.el).onclick=()=>m.close();return}
+ const s=summarize(shs);if(!await ask('إغلاق اليوم نهائياً؟',`<div class="stat"><span>الطلبات</span><span class="num">${s.orders}</span></div><div class="stat b"><span>صافي المبيعات</span><span class="num">${money(s.total)}</span></div><div class="stat"><span>فرق الكاش</span><span class="num ${s.diff<0?'neg':''}">${money(s.diff)}</span></div><p class="mut">بعد الإغلاق ما بتنضاف طلبات على هاليوم، وأول شفت جاي بيفتح يوم جديد.</p>`,'إغلاق اليوم'))return;
+ Object.assign(day,{status:'closed',closeAt:Date.now(),closedBy:me.name,shiftCount:shs.length,z:s});await S.set('days/'+day.id,day);
+ const h=reportHTML('تقرير إغلاق اليوم (Z)',[['اليوم',`<span class="num">${esc(day.date)}</span>`],['من',`<span class="num">${dt(day.openAt)}</span>`],['لـ',`<span class="num">${dt(day.closeAt)}</span>`],['سكّره',esc(me.name)],['الشفتات',`<span class="num">${shs.length}</span>`]],s);
+ day=null;reportModal(h,()=>afterLogin())}
+
+/* ---------- POS ---------- */
+function posScreen(){if(!cfg.cats.some(c=>c.id===curCat))curCat=cfg.cats[0]&&cfg.cats[0].id;
+ render(`<header class="top">${logo(30,'#fff')}<div class="who"><b>${esc(me.name)}</b><span>شفت من <span class="num">${hm(shift.openAt)}</span> · يوم <span class="num">${esc(day?day.date:'')}</span></span></div><nav class="tb"><button id="bO">الطلبات<span class="pill num" id="oc"></span></button><button id="bM">إدخال/إخراج نقد</button>${me.role==='manager'?'<button id="bA">الإدارة</button>':''}<button id="bL">قفل الشاشة</button><button id="bC" class="btn-r">إغلاق الشفت</button></nav></header>${flag()}
+ <div class="pos"><section class="menu"><div class="mbar"><input id="q" type="search" placeholder="ابحث عن صنف…" autocomplete="off" aria-label="بحث"></div><div class="cats" id="cats"></div><div class="grid" id="grid"></div></section><aside class="cart" id="cart"></aside></div>`);
+ $('#q').oninput=e=>{q=e.target.value.trim();renderGrid()};
+ $('#bO').onclick=ordersModal;$('#bM').onclick=cashModal;$('#bL').onclick=loginScreen;$('#bC').onclick=closeShiftScreen;if($('#bA'))$('#bA').onclick=()=>adminScreen('items');
+ renderCats();renderGrid();renderCart();updOc()}
+function updOc(){const e=$('#oc');if(e)e.textContent=shift.orders.filter(o=>o.status==='paid').length}
+function renderCats(){$('#cats').innerHTML=cfg.cats.map(c=>`<button data-c="${esc(c.id)}" class="${!q&&c.id===curCat?'on':''}">${esc(c.name)}</button>`).join('');$$('#cats button').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;q='';$('#q').value='';renderCats();renderGrid()})}
+function renderGrid(){const list=cfg.items.filter(i=>i.on&&(q?i.name.includes(q):i.cat===curCat));
+ $('#grid').innerHTML=list.length?list.map(i=>{const inC=cart.filter(l=>l.id===i.id).reduce((a,l)=>a+l.qty,0);return `<button class="it" data-id="${esc(i.id)}"><b>${esc(i.name)}</b><span class="num">${money(i.price)}</span>${inC?`<span class="q num">${inC}</span>`:''}</button>`}).join(''):`<p class="mut">${q?'ما في صنف بهالاسم.':'ما في أصناف بهالقسم. أضفها من الإدارة.'}</p>`;
+ $$('#grid .it').forEach(b=>b.onclick=()=>{const i=cfg.items.find(x=>x.id===b.dataset.id);const l=cart.find(x=>x.id===i.id&&!x.note);if(l)l.qty++;else cart.push({id:i.id,name:i.name,price:i.price,qty:1,note:'',catName:(cfg.cats.find(c=>c.id===i.cat)||{}).name||''});renderCart();renderGrid()})}
+function renderCart(){const t=calc(cart,disc),s=cfg.set,el=$('#cart');
+ el.innerHTML=`<div class="tk"><div class="seg">${Object.entries(TYPES).map(([k,v])=>`<button data-k="${k}" class="${otype===k?'on':''}">${v}</button>`).join('')}</div>
+ ${otype!=='take'?`<input id="tbl" placeholder="${otype==='dine'?'رقم الطاولة':'اسم ورقم الزبون'}" value="${esc(table)}" aria-label="تفاصيل الطلب">`:''}
+ <div class="lines">${cart.length?cart.map((l,i)=>`<div class="ln" data-i="${i}"><div class="qty"><button data-a="m" aria-label="نقّص">−</button><span class="num">${l.qty}</span><button data-a="p" aria-label="زيد">+</button></div><button class="nm" data-a="e"><b>${esc(l.name)}</b>${l.note?`<small>${esc(l.note)}</small>`:''}</button><span class="num amt">${fmt(l.price*l.qty)}</span></div>`).join(''):'<p class="empty">الطلب فاضي.<br>اختار أصناف من المنيو.</p>'}</div>
+ <div class="tot">${row('المجموع',t.sub)}${t.disc?row('الخصم',-t.disc):''}${t.svc?row(`خدمة ${s.svc}%`,t.svc):''}${t.vat?row(`ضريبة ${s.vat}%`,t.vat):''}<div class="grand"><span>الإجمالي</span><span class="num">${money(t.total)}</span></div></div>
+ <div class="acts"><button id="bD">${disc.v?'تعديل الخصم':'خصم'}</button><button id="bX" ${cart.length?'':'disabled'}>مسح الطلب</button></div>
+ <div class="payb"><button class="btn-g big" id="pC" ${cart.length?'':'disabled'}>نقد</button><button class="btn-k big" id="pK" ${cart.length?'':'disabled'}>بطاقة</button></div></div>`;
+ $$('.seg button',el).forEach(b=>b.onclick=()=>{otype=b.dataset.k;renderCart()});
+ const tb=$('#tbl',el);if(tb)tb.oninput=e=>table=e.target.value;
+ $$('.ln',el).forEach(r=>{const i=+r.dataset.i;$$('[data-a]',r).forEach(b=>b.onclick=()=>{const l=cart[i];if(b.dataset.a==='p')l.qty++;else if(b.dataset.a==='m'){l.qty--;if(l.qty<1)cart.splice(i,1)}else return lineModal(i);renderCart();renderGrid()})});
+ $('#bD',el).onclick=A(discModal);$('#bX',el).onclick=()=>{cart=[];disc={type:'amt',v:0};renderCart();renderGrid()};
+ $('#pC',el).onclick=()=>payModal('cash');$('#pK',el).onclick=()=>payModal('card')}
+function lineModal(i){const l=cart[i];const m=modal(`<h2>${esc(l.name)}</h2><label>الكمية<input id="lq" inputmode="numeric" value="${l.qty}"></label><label>ملاحظة للمطبخ<input id="ln" value="${esc(l.note)}" placeholder="بدون بصل، زيادة صوص…"></label><div class="row"><button class="btn-k" id="ls">حفظ</button><button class="btn-r" id="ld">حذف الصنف</button></div>`);
+ $('#ls',m.el).onclick=()=>{const qn=Math.round(num($('#lq',m.el).value));if(qn<1)cart.splice(i,1);else{l.qty=qn;l.note=$('#ln',m.el).value.trim()}m.close();renderCart();renderGrid()};$('#ld',m.el).onclick=()=>{cart.splice(i,1);m.close();renderCart();renderGrid()}}
+async function discModal(){const mg=await managerOK('خصم');if(!mg)return;let ty=disc.type;const m=modal(`<h2>خصم على الطلب</h2><div class="seg" style="grid-template-columns:1fr 1fr"><button data-t="amt">مبلغ</button><button data-t="pct">نسبة %</button></div><label>القيمة<input id="dv" inputmode="numeric" value="${disc.v||''}"></label><div class="row"><button class="btn-k" id="ds">تطبيق</button><button id="dr">بدون خصم</button></div>`);
+ const sg=()=>$$('.seg button',m.el).forEach(b=>b.classList.toggle('on',b.dataset.t===ty));sg();$$('.seg button',m.el).forEach(b=>b.onclick=()=>{ty=b.dataset.t;sg()});
+ $('#ds',m.el).onclick=()=>{let v=num($('#dv',m.el).value);if(ty==='pct')v=Math.min(v,100);disc={type:ty,v,by:mg.name};m.close();renderCart()};$('#dr',m.el).onclick=()=>{disc={type:'amt',v:0};m.close();renderCart()}}
+function payModal(method){if(!cart.length)return;const t=calc(cart,disc);
+ if(method==='card'){const m=modal(`<h2>دفع بالبطاقة</h2><div class="chg" style="background:#111"><span>المبلغ</span><span class="num">${money(t.total)}</span></div><p class="mut">مرّر البطاقة على جهاز الدفع، وبعد ما تنجح العملية اضغط تأكيد.</p><div class="row"><button class="btn-g big" id="pk">تمّ الدفع</button><button id="pn">رجوع</button></div>`);$('#pn',m.el).onclick=()=>m.close();$('#pk',m.el).onclick=A(async()=>{$('#pk',m.el).disabled=true;m.close();await checkout('card',t.total)});return}
+ const opts=[...new Set([t.total,...[5000,10000,25000,50000].map(n=>Math.ceil(t.total/n)*n)])].sort((a,b)=>a-b).slice(0,5);
+ const m=modal(`<h2>دفع نقد</h2><div class="stat b"><span>المطلوب</span><span class="num">${money(t.total)}</span></div><label>المبلغ المستلم<input id="rv" inputmode="numeric" value="${t.total}"></label><div class="row">${opts.map(o=>`<button data-v="${o}" class="num">${fmt(o)}</button>`).join('')}</div><div class="chg" style="margin-top:14px"><span>الباقي</span><span class="num" id="ch">0 د.ع</span></div><div class="row"><button class="btn-g big" id="pk">تأكيد الدفع</button><button id="pn">رجوع</button></div>`);
+ const rv=$('#rv',m.el),upd=()=>{const r=num(rv.value);$('#ch',m.el).textContent=r>=t.total?money(r-t.total):'المبلغ ناقص';$('#pk',m.el).disabled=r<t.total};rv.oninput=upd;upd();rv.select();
+ $$('[data-v]',m.el).forEach(b=>b.onclick=()=>{rv.value=b.dataset.v;upd()});$('#pn',m.el).onclick=()=>m.close();
+ $('#pk',m.el).onclick=A(async()=>{const r=num(rv.value);if(r<t.total)return;$('#pk',m.el).disabled=true;m.close();await checkout('cash',r)})}
+async function checkout(method,recv){const t=calc(cart,disc);try{const f=await S.get('days/'+day.id);if(f)day=f}catch(e){}
+ if(day.status==='closed')return toast('اليوم انسكّر من المدير. سكّر شفتك وافتح من جديد.');
+ day.seq=(day.seq||0)+1;
+ const o={id:uid('o'),no:day.seq,at:Date.now(),type:otype,table:otype==='take'?'':table.trim(),lines:cart.map(l=>({id:l.id,name:l.name,price:l.price,qty:l.qty,note:l.note,catName:l.catName})),sub:t.sub,disc:t.disc,discLabel:disc.v&&disc.type==='pct'?disc.v+'%':'',discBy:disc.v?disc.by:'',svc:t.svc,vat:t.vat,total:t.total,pay:method,recv,change:recv-t.total,status:'paid',by:me.name};
+ shift.orders.push(o);await S.set('shifts/'+shift.id,shift);await S.set('days/'+day.id,day);
+ cart=[];disc={type:'amt',v:0};table='';renderCart();renderGrid();updOc();receiptModal(o,true)}
+function receiptModal(o,fresh){const m=modal(`${fresh&&o.pay==='cash'&&o.change?`<div class="chg" style="margin-bottom:14px"><span>الباقي للزبون</span><span class="num">${money(o.change)}</span></div>`:''}${receiptHTML(o)}<div class="row"><button class="btn-k" id="rp">طباعة الفاتورة</button><button id="rk">نسخة المطبخ</button><button class="btn-g" id="rn">${fresh?'طلب جديد':'إغلاق'}</button></div>${printNote()}`);
+ $('#rp',m.el).onclick=()=>printHTML(receiptHTML(o));$('#rk',m.el).onclick=()=>printHTML(receiptHTML(o,1));$('#rn',m.el).onclick=()=>m.close()}
+function ordersModal(){const list=[...shift.orders].reverse();const s=summarize([shift]);
+ const m=modal(`<h2>طلبات الشفت</h2><div class="stat"><span>مدفوعة <span class="num">${s.orders}</span> · ملغية <span class="num">${s.voids}</span></span><b class="num">${money(s.total)}</b></div><div>${list.length?list.map(o=>`<div class="ol"><b class="num">#${o.no}</b><span class="num hide">${hm(o.at)}</span><span>${TYPES[o.type]}${o.table?' · '+esc(o.table):''} ${o.status==='void'?'<span class="tag v">ملغية</span>':`<span class="tag">${o.pay==='cash'?'نقد':'بطاقة'}</span>`}</span><span class="num">${fmt(o.total)}</span><span style="display:flex;gap:6px"><button data-v="${esc(o.id)}">عرض</button>${o.status==='paid'?`<button data-x="${esc(o.id)}" class="hide">إلغاء</button>`:''}</span></div>`).join(''):'<p class="mut">لسّا ما في طلبات.</p>'}</div><div class="row"><button id="oc2">إغلاق</button></div>`,'wide');
+ $('#oc2',m.el).onclick=()=>m.close();$$('[data-v]',m.el).forEach(b=>b.onclick=()=>receiptModal(shift.orders.find(o=>o.id===b.dataset.v)));
+ $$('[data-x]',m.el).forEach(b=>b.onclick=A(async()=>{const o=shift.orders.find(x=>x.id===b.dataset.x);const mg=await managerOK('إلغاء الطلب #'+o.no);if(!mg)return;
+  const r=modal(`<h2>إلغاء الطلب <span class="num">#${o.no}</span></h2><p>المبلغ <b class="num">${money(o.total)}</b> بينشال من المبيعات${o.pay==='cash'?' ولازم يرجع للزبون من الدرج':''}.</p><label>سبب الإلغاء<input id="vr" placeholder="مثلاً: الزبون غيّر رأيه"></label><div class="row"><button class="btn-r" id="vo">إلغاء الطلب</button><button id="vn">رجوع</button></div>`);
+  $('#vn',r.el).onclick=()=>r.close();$('#vo',r.el).onclick=A(async()=>{Object.assign(o,{status:'void',voidReason:$('#vr',r.el).value.trim()||'بدون سبب',voidBy:mg.name,voidAt:Date.now()});await S.set('shifts/'+shift.id,shift);r.close();m.close();updOc();toast('انلغى الطلب #'+o.no);ordersModal()})}))}
+function cashModal(){let ty='out';const m=modal(`<h2>حركة نقد بالدرج</h2><div class="seg" style="grid-template-columns:1fr 1fr"><button data-t="in">إدخال للدرج</button><button data-t="out">إخراج من الدرج</button></div><label>المبلغ<input id="ca" inputmode="numeric"></label><label>السبب<input id="cr" placeholder="مثلاً: شراء خبز، فكّة من البنك"></label><div class="row"><button class="btn-k" id="cs">تسجيل</button><button id="cn">رجوع</button></div>${(shift.moves||[]).length?'<h3 style="margin-top:18px">حركات الشفت</h3>'+shift.moves.map(x=>`<div class="stat"><span>${x.type==='in'?'إدخال':'إخراج'} · ${esc(x.reason)}</span><span class="num">${money(x.amount)}</span></div>`).join(''):''}`);
+ const sg=()=>$$('.seg button',m.el).forEach(b=>b.classList.toggle('on',b.dataset.t===ty));sg();$$('.seg button',m.el).forEach(b=>b.onclick=()=>{ty=b.dataset.t;sg()});$('#cn',m.el).onclick=()=>m.close();
+ $('#cs',m.el).onclick=A(async()=>{const a=num($('#ca',m.el).value),r=$('#cr',m.el).value.trim();if(a<=0)return toast('اكتب المبلغ');if(!r)return toast('اكتب السبب');shift.moves=shift.moves||[];shift.moves.push({type:ty,amount:a,reason:r,at:Date.now(),by:me.name});await S.set('shifts/'+shift.id,shift);m.close();toast('انسجّلت الحركة')})}
+
+/* ---------- close shift ---------- */
+function closeShiftScreen(){const s=summarize([shift]);
+ render(`<header class="top">${logo(30,'#fff')}<div class="who"><b>إغلاق شفت ${esc(me.name)}</b><span>من <span class="num">${dt(shift.openAt)}</span></span></div><nav class="tb"><button id="bk">رجوع للكاشير</button></nav></header>${flag()}
+ <div class="wrap two"><section class="card"><h2>عدّ الكاش بالدرج</h2><p class="mut">عدّ كل فئة واكتب عددها.</p><div id="cnt">${counterHTML()}</div><label>ملاحظة (اختياري)<input id="nt"></label></section>
+ <section class="card"><h2>ملخص الشفت</h2><div class="stat"><span>الطلبات</span><span class="num">${s.orders}</span></div><div class="stat"><span>صافي المبيعات</span><span class="num">${money(s.total)}</span></div><div class="stat"><span>منها بطاقة</span><span class="num">${money(s.card)}</span></div><div class="stat"><span>رصيد الافتتاح</span><span class="num">${money(s.open)}</span></div><div class="stat"><span>مبيعات نقد</span><span class="num">${money(s.cash)}</span></div><div class="stat"><span>إدخال / إخراج</span><span class="num">${money(s.in)} / ${money(s.out)}</span></div>
+ <div class="stat b"><span>المفروض بالدرج</span><span class="num">${money(s.expected)}</span></div><div class="stat b"><span>المعدود</span><span class="num" id="cv">0 د.ع</span></div><div class="stat b"><span id="dl">الفرق</span><span class="num" id="dv">—</span></div>
+ <button class="btn-r big" id="dc" style="width:100%;margin-top:16px">إغلاق الشفت وطباعة التقرير</button></section></div>`);
+ const c=$('#cnt'),upd=()=>{const v=counterVal(c).t,d=v-s.expected;$('#ctot').textContent=money(v);$('#cv').textContent=money(v);$('#dv').textContent=money(Math.abs(d));$('#dv').className='num '+(d<0?'neg':d>0?'pos':'');$('#dl').textContent=d<0?'عجز':d>0?'زيادة':'مطابق ✓'};c.oninput=upd;upd();
+ $('#bk').onclick=posScreen;
+ $('#dc').onclick=A(async()=>{const {t,d}=counterVal(c),diff=t-s.expected;if(!await ask('متأكد بدك تسكّر الشفت؟',`<div class="stat"><span>المعدود</span><span class="num">${money(t)}</span></div><div class="stat b"><span>${diff<0?'عجز':diff>0?'زيادة':'مطابق'}</span><span class="num">${money(Math.abs(diff))}</span></div>${cart.length?'<p class="neg">في طلب مفتوح بالسلة رح ينمسح.</p>':''}`,'إغلاق الشفت'))return;
+  Object.assign(shift,{status:'closed',closeAt:Date.now(),counted:t,closeDenoms:d,expected:s.expected,diff,note:$('#nt').value.trim()});await S.set('shifts/'+shift.id,shift);
+  const h=reportHTML('تقرير إغلاق شفت (X)',[['الكاشير',esc(shift.staffName)],['من',`<span class="num">${dt(shift.openAt)}</span>`],['لـ',`<span class="num">${dt(shift.closeAt)}</span>`],['اليوم',`<span class="num">${esc(day?day.date:'')}</span>`]],summarize([shift]));
+  cart=[];reportModal(h,loginScreen)})}
+
+/* ---------- admin ---------- */
+let draft=null,dirty=false;
+function adminScreen(tab){if(!draft){draft=clone(cfg);dirty=false}
+ const tabs=[['items','الأصناف'],['cats','الأقسام'],['staff','الموظفين'],['set','الإعدادات'],['days','الأيام والتقارير'],['backup','نسخة احتياطية']];
+ render(`<header class="top">${logo(30,'#fff')}<div class="who"><b>الإدارة</b><span>${esc(me.name)}</span></div><nav class="tb"><button id="sv" class="btn-r" ${dirty?'':'disabled'}>حفظ التعديلات</button><button id="ex">رجوع</button></nav></header>${flag()}
+ <div class="wrap"><div class="tabs">${tabs.map(([k,v])=>`<button data-t="${k}" class="${k===tab?'on':''}">${v}</button>`).join('')}</div><div class="card" id="ab"></div></div>`);
+ $$('.tabs button').forEach(b=>b.onclick=()=>adminScreen(b.dataset.t));
+ $('#ex').onclick=A(async()=>{if(dirty&&!await ask('في تعديلات ما انحفظت','بدك تطلع بدون حفظ؟','اطلع بدون حفظ'))return;draft=null;dirty=false;shift?posScreen():afterLogin()});
+ $('#sv').onclick=A(async()=>{if(!draft.staff.some(s=>s.role==='manager'&&/^\d{4}$/.test(s.pin)))return toast('لازم يضل مدير واحد على الأقل برمز من 4 أرقام');if(draft.staff.some(s=>!/^\d{4}$/.test(s.pin)||!s.name.trim()))return toast('كل موظف لازم إله اسم ورمز من 4 أرقام');if(!draft.cats.length)return toast('لازم قسم واحد على الأقل');
+  cfg=clone(draft);await S.set('pos/config',cfg);dirty=false;$('#sv').disabled=true;toast('انحفظت التعديلات')});
+ const ab=$('#ab'),mark=()=>{dirty=true;$('#sv').disabled=false};
+ const bind=(arr,redraw)=>{ab.oninput=ab.onchange=e=>{const el=e.target,i=el.dataset.i,f=el.dataset.f;if(i==null||!f)return;let v=el.type==='checkbox'?el.checked:el.value;if(f==='price')v=num(v);if(f==='pin')v=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').slice(0,4);arr()[i][f]=v;mark()};ab.onclick=e=>{const b=e.target.closest('[data-del],[data-up]');if(!b)return;const a=arr();if(b.dataset.del!=null){a.splice(+b.dataset.del,1)}else{const i=+b.dataset.up;if(i>0)[a[i-1],a[i]]=[a[i],a[i-1]]}mark();redraw()}};
+ if(tab==='items'){const draw=()=>{ab.innerHTML=`<h2>الأصناف والأسعار</h2><p class="mut sm">الأسعار بالدينار العراقي. الصنف الموقّف ما بيطلع على الكاشير.</p><div class="scroll"><table class="ed"><thead><tr><th>الاسم</th><th>الوصف (لصفحة المنيو)</th><th>القسم</th><th>السعر</th><th>فعّال</th><th></th></tr></thead><tbody>${draft.items.map((it,i)=>`<tr><td><input data-i="${i}" data-f="name" value="${esc(it.name)}" aria-label="الاسم"></td><td><input data-i="${i}" data-f="desc" value="${esc(it.desc||'')}" aria-label="الوصف" style="min-width:180px"></td><td><select data-i="${i}" data-f="cat" aria-label="القسم">${draft.cats.map(c=>`<option value="${esc(c.id)}" ${c.id===it.cat?'selected':''}>${esc(c.name)}</option>`).join('')}</select></td><td><input data-i="${i}" data-f="price" inputmode="numeric" value="${it.price}" style="width:110px" aria-label="السعر"></td><td><input type="checkbox" data-i="${i}" data-f="on" ${it.on?'checked':''} style="width:24px;min-height:24px" aria-label="فعّال"></td><td><button data-del="${i}" aria-label="حذف">حذف</button></td></tr>`).join('')}</tbody></table></div><div class="row"><button class="btn-k" id="ad">+ إضافة صنف</button>${fullMenu()?'<button id="lf">تحميل منيو JO962 الكامل</button>':''}<button id="xm">تحديث صفحة المنيو للزباين</button></div>`;$('#ad').onclick=()=>{draft.items.push({id:uid('i'),cat:draft.cats[0].id,name:'صنف جديد',desc:'',price:0,on:true});mark();draw()};
+  $('#xm').onclick=()=>{if(dirty)return toast('احفظ التعديلات أول');exportMenuModal()};
+  if($('#lf'))$('#lf').onclick=A(async()=>{const fm=fullMenu();if(!await ask('تحميل المنيو الكامل؟',`<p>بيحطّ <b class="num">${fm.items.length}</b> صنف بـ <b class="num">${fm.cats.length}</b> أقسام بدل المنيو الحالي. الطلبات والتقارير القديمة ما بتتأثر.</p><p class="mut">الأسعار تجريبية، راجعها قبل الشغل.</p>`,'تحميل المنيو','btn-k'))return;draft.cats=fm.cats;draft.items=fm.items;mark();draw();toast('انحمّل المنيو. اضغط «حفظ التعديلات»')})};bind(()=>draft.items,draw);draw()}
+ if(tab==='cats'){const draw=()=>{ab.innerHTML=`<h2>الأقسام</h2><p class="mut sm">الترتيب هون هو ترتيبها على شاشة الكاشير.</p>${draft.cats.map((c,i)=>`<div class="row" style="margin-top:8px"><input data-i="${i}" data-f="name" value="${esc(c.name)}" aria-label="اسم القسم" style="flex:3"><button data-up="${i}" ${i?'':'disabled'}>↑ لفوق</button><button data-del="${i}" ${draft.items.some(x=>x.cat===c.id)?'disabled title="فيه أصناف"':''}>حذف</button></div>`).join('')}<p class="mut sm">القسم اللي فيه أصناف ما بينحذف. انقل أصنافه أول.</p><button class="btn-k" id="ad">+ إضافة قسم</button>`;$('#ad').onclick=()=>{draft.cats.push({id:uid('c'),name:'قسم جديد'});mark();draw()}};bind(()=>draft.cats,draw);draw()}
+ if(tab==='staff'){const draw=()=>{ab.innerHTML=`<h2>الموظفين والرموز</h2><p class="mut sm">الرمز 4 أرقام. المدير بيقدر يلغي طلبات، يعطي خصم، يسكّر اليوم، ويدخل الإدارة.</p><div class="scroll"><table class="ed"><thead><tr><th>الاسم</th><th>الصلاحية</th><th>الرمز</th><th></th></tr></thead><tbody>${draft.staff.map((s,i)=>`<tr><td><input data-i="${i}" data-f="name" value="${esc(s.name)}" aria-label="الاسم"></td><td><select data-i="${i}" data-f="role" aria-label="الصلاحية"><option value="cashier" ${s.role==='cashier'?'selected':''}>كاشير</option><option value="manager" ${s.role==='manager'?'selected':''}>مدير</option></select></td><td><input data-i="${i}" data-f="pin" inputmode="numeric" value="${esc(s.pin)}" style="width:100px" class="num" aria-label="الرمز"></td><td><button data-del="${i}" ${s.id===me.id?'disabled':''}>حذف</button></td></tr>`).join('')}</tbody></table></div><button class="btn-k" id="ad" style="margin-top:12px">+ إضافة موظف</button>`;$('#ad').onclick=()=>{draft.staff.push({id:uid('s'),name:'موظف جديد',pin:'',role:'cashier'});mark();draw()}};bind(()=>draft.staff,draw);draw()}
+ if(tab==='set'){const s=draft.set;ab.innerHTML=`<h2>إعدادات الفاتورة والحساب</h2><div class="two"><div><label>اسم المطعم<input data-k="name" value="${esc(s.name)}"></label><label>السطر الثاني<input data-k="sub" value="${esc(s.sub)}"></label><label>العنوان<input data-k="addr" value="${esc(s.addr)}"></label><label>رقم الهاتف<input data-k="phone" value="${esc(s.phone)}" inputmode="tel"></label></div><div><label>نسبة الخدمة %<input data-k="svc" inputmode="decimal" value="${s.svc}"></label><label>نسبة الضريبة %<input data-k="vat" inputmode="decimal" value="${s.vat}"></label><label>تقريب الإجمالي<select data-k="round">${[0,250,500,1000].map(r=>`<option value="${r}" ${+s.round===r?'selected':''}>${r?'لأقرب '+fmt(r):'بدون تقريب'}</option>`).join('')}</select></label><label>آخر سطر بالفاتورة<input data-k="footer" value="${esc(s.footer)}"></label></div></div>`;
+  ab.oninput=ab.onchange=e=>{const k=e.target.dataset.k;if(!k)return;s[k]=['svc','vat','round'].includes(k)?num(e.target.value):e.target.value;mark()};ab.onclick=null}
+ if(tab==='days'){ab.innerHTML='<h2>الأيام والتقارير</h2><p class="mut">جاري التحميل…</p>';ab.onclick=null;ab.oninput=null;
+  A(async()=>{const ds=(await S.list('days')).sort((a,b)=>b.openAt-a.openAt);ab.innerHTML=`<h2>الأيام والتقارير</h2>${ds.length?ds.map(d=>`<div class="ol" style="grid-template-columns:minmax(0,1fr) auto auto auto"><span><b class="num">${esc(d.date)}</b> <span class="tag ${d.status==='open'?'v':''}">${d.status==='open'?'مفتوح':'مسكّر'}</span></span><span class="num hide">${d.z?d.z.orders:'—'}</span><span class="num">${d.z?money(d.z.total):'—'}</span><button data-d="${esc(d.id)}">التقرير</button></div>`).join(''):'<p class="mut">لسّا ما في أيام.</p>'}`;
+   $$('[data-d]',ab).forEach(b=>b.onclick=A(async()=>{const d=ds.find(x=>x.id===b.dataset.d);const shs=await S.list('shifts',['dayId',d.id]);const s=d.z||summarize(shs);
+    reportModal(reportHTML(d.status==='closed'?'تقرير إغلاق اليوم (Z)':'تقرير اليوم لحد هسّا (X)',[['اليوم',`<span class="num">${esc(d.date)}</span>`],['من',`<span class="num">${dt(d.openAt)}</span>`],['لـ',d.closeAt?`<span class="num">${dt(d.closeAt)}</span>`:'لسّا مفتوح'],['الشفتات',shs.map(x=>esc(x.staffName)).join('، ')||'—']],s))}))})()}
+ if(tab==='backup'){ab.onclick=null;ab.oninput=null;ab.innerHTML=`<h2>نسخة احتياطية</h2><p>خذ نسخة من كل البيانات (المنيو، الموظفين، الأيام، الشفتات، الطلبات). احفظها بمكان آمن.</p><div class="row"><button class="btn-k" id="bx">تجهيز النسخة</button></div><textarea id="bt" rows="6" readonly style="margin-top:12px;direction:ltr;font-size:12px" aria-label="النسخة"></textarea><div class="row"><button id="bc">نسخ</button>${inArtifact?'':'<button id="bd">تنزيل ملف</button>'}</div><h3 style="margin-top:24px">استرجاع من نسخة</h3><p class="mut sm">الاسترجاع بيكتب فوق المنيو والإعدادات، وبيرجّع الأيام والشفتات اللي بالنسخة.</p><input type="file" id="bf" accept=".json,application/json">`;
+  let txt='';$('#bx').onclick=A(async()=>{const data={app:'JO962-POS',v:1,at:Date.now(),cfg,days:await S.list('days'),shifts:await S.list('shifts')};txt=JSON.stringify(data);$('#bt').value=txt;toast('النسخة جاهزة')});
+  $('#bc').onclick=A(async()=>{if(!txt)return toast('جهّز النسخة أول');await navigator.clipboard.writeText(txt);toast('انسخت')});
+  if($('#bd'))$('#bd').onclick=()=>{if(!txt)return toast('جهّز النسخة أول');if(isApp){const p=window.Android.saveFile(`JO962-backup-${ymd(new Date())}-${Date.now().toString(36)}.json`,txt);return toast(p?'انحفظت النسخة بـ '+p:'ما انحفظت النسخة')}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=`JO962-backup-${ymd(new Date())}.json`;a.click()}catch(e){toast('التنزيل مش متاح هون، استعمل نسخ')}};
+  $('#bf').onchange=A(async e=>{const f=e.target.files[0];if(!f)return;let d;try{d=JSON.parse(await f.text())}catch(x){return toast('الملف مش نسخة صالحة')}if(d.app!=='JO962-POS'||!d.cfg)return toast('الملف مش نسخة JO962');
+   if(!await ask('استرجاع النسخة؟',`<p>النسخة من <span class="num">${dt(d.at)}</span> وفيها <span class="num">${(d.days||[]).length}</span> يوم.</p>`,'استرجاع'))return;
+   cfg=d.cfg;await S.set('pos/config',cfg);for(const x of d.days||[])await S.set('days/'+x.id,x);for(const x of d.shifts||[])await S.set('shifts/'+x.id,x);draft=null;toast('انسترجعت النسخة');loginScreen()})}}
+
+if(!inArtifact&&!isApp&&(location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot();
+}
+</script>
+</body></html>
